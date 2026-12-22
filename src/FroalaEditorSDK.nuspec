@@ -16,12 +16,10 @@
     <dependencies>
       <group targetFramework="net10.0">
         <dependency id="Magick.NET-Q16-AnyCPU" version="15.1.2" />
-        <dependency id="Newtonsoft.Json" version="13.0.4" />
       </group>
 
       <group targetFramework="net471">
         <dependency id="Magick.NET-Q16-AnyCPU" version="15.1.2" />
-        <dependency id="Newtonsoft.Json" version="13.0.4" />
       </group>
     </dependencies>
     <frameworkReferences>

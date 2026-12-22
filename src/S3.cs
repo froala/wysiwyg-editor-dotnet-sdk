@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 #if netcore
-using Newtonsoft.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 #else
 using System.Web.Script.Serialization;
 #endif
@@ -66,7 +67,9 @@ namespace FroalaEditor
             };
 
 #if netcore
-            string policyBase64 = Utils.Base64Encode(JsonConvert.SerializeObject(policy));
+            // The policy is base64-encoded, never put in HTML, so it is escaped
+            // only as JSON requires, as Json.NET did.
+            string policyBase64 = Utils.Base64Encode(JsonSerializer.Serialize(policy, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
 #else
             string policyBase64 = Utils.Base64Encode(new JavaScriptSerializer().Serialize(policy));
 #endif
