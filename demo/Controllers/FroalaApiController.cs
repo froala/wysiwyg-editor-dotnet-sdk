@@ -16,7 +16,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -30,7 +30,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -44,7 +44,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -58,7 +58,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -80,7 +80,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -112,7 +112,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -143,7 +143,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -156,7 +156,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -169,7 +169,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -182,7 +182,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return UploadError(e);
             }
         }
 
@@ -205,6 +205,15 @@ namespace demo.Controllers
         public ActionResult Error()
         {
             return View();
+        }
+
+        // An exception object can't be serialized to JSON, so send its message
+        // with a 400, as demo-core does. The editor shows it as the error.
+        private ActionResult UploadError(Exception e)
+        {
+            Response.StatusCode = 400;
+            Response.TrySkipIisCustomErrors = true;
+            return Json(new { error = e.Message }, JsonRequestBehavior.AllowGet);
         }
     }
 }

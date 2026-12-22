@@ -1,0 +1,35 @@
+name: Verify – .NET SDK
+
+on:
+  pull_request:
+    branches:
+      - master
+      - 'RC-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      # net10.0 and net471; the .NET Framework reference assemblies come from NuGet.
+      - name: Build the SDK
+        run: dotnet build src/src.csproj -c Release
+
+      - name: Pack the SDK
+        run: dotnet pack src/src.csproj -c Release --no-build -p:NuspecFile=FroalaEditorSDK.nuspec -o artifacts
+
+      - name: Test
+        run: dotnet test --project tests/FroalaEditorSDK.Tests -c Release
+
+      - name: Build the ASP.NET Core demo
+        run: dotnet build demo-core/demo-core.csproj -c Release

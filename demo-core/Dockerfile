@@ -1,13 +1,13 @@
-FROM microsoft/dotnet:latest
+FROM mcr.microsoft.com/dotnet/sdk:10.0
 
 COPY . /app
 
-WORKDIR /app
+WORKDIR /app/demo-core
 
 RUN ["dotnet", "restore"]
 
 RUN ["dotnet", "build"]
 
-EXPOSE 5000/tcp
+EXPOSE 5002/tcp
 
-CMD ["dotnet", "run", "--server.urls", "http://*:5000"]
+CMD ["dotnet", "run"]
