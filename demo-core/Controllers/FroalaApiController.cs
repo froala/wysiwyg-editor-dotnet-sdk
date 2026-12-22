@@ -16,7 +16,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -30,7 +30,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -45,7 +45,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-               return Json(e);
+               return BadRequest(new { error = e.Message });
             }
         }
 
@@ -59,7 +59,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -81,7 +81,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -113,7 +113,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -144,7 +144,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -157,7 +157,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -170,7 +170,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
@@ -184,7 +184,7 @@ namespace demo.Controllers
             }
             catch (Exception e)
             {
-                return Json(e);
+                return BadRequest(new { error = e.Message });
             }
         }
 
