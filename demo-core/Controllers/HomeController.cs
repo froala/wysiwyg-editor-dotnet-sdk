@@ -15,10 +15,20 @@ namespace demo.Controllers
             this.environment = environment;
         }
 
-        // The editor is loaded from jsDelivr at the version in bower.json,
-        // which the release workflows keep in step with the editor.
+        // A deployment unpacks the editor's npm package into
+        // wwwroot/lib/froala-wysiwyg-editor, and then the demo uses that build.
+        // Otherwise the editor is loaded from jsDelivr at the version in
+        // bower.json, which the release workflows keep in step with the editor.
+        // The copy committed there is an old bower install with no package.json,
+        // so it is never picked.
         public override void OnActionExecuting(ActionExecutingContext context)
         {
+            if (System.IO.File.Exists(Path.Combine(environment.WebRootPath, "lib", "froala-wysiwyg-editor", "package.json")))
+            {
+                ViewData["Froala"] = Url.Content("~/lib/froala-wysiwyg-editor");
+                return;
+            }
+
             string bower = Path.Combine(environment.ContentRootPath, "bower.json");
             using JsonDocument json = JsonDocument.Parse(System.IO.File.ReadAllText(bower));
             string version = json.RootElement.GetProperty("dependencies").GetProperty("froala-wysiwyg-editor").GetString();
