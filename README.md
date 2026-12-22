@@ -30,6 +30,20 @@ This builds the SDK for `net10.0` and `net471` and runs the tests on .NET 10.
 
 ## Installation
 
+### From NuGet
+
+The SDK is published on NuGet as [FroalaEditorSDK](https://www.nuget.org/packages/FroalaEditorSDK). Add it to your project:
+
+```
+dotnet add package FroalaEditorSDK
+```
+
+In Visual Studio: right click on your project -> Manage NuGet Packages... -> search for `FroalaEditorSDK` -> Install.
+
+The package brings in Magick.NET for you. On .NET 10 it also adds the ASP.NET Core shared framework, so you don't need any other ASP.NET Core packages.
+
+### From source
+
 1. Clone this repo or download the zip.
 
 2. Add the `src` project to your solution and reference it:
